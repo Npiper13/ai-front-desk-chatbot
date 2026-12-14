@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI front desk demo for a med spa</title>
+<meta name="claude:search" content="A working demo of an AI front-desk chatbot for a fictional med spa and lash academy. Visitors ask about prices, policies and aftercare, and the assistant answers only from the business's own information, then captures booking leads into a CRM-style panel. Looks like a salon website with a phone-style chat window beside a live lead card. Also called an AI receptionist, booking assistant or customer support bot portfolio piece.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--paper:light-dark(#f4f1f2,#18171b);--ink:light-dark(#111014,#f2eff1);--mute:light-dark(#55505a,#a8a1ab);--acc:light-dark(#7a1f3d,#d64a78);--line:light-dark(#dcd6d9,#2c2a30);--deep:light-dark(#111014,#050506)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;border-radius:0!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:40px 0 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-bottom:2px solid var(--acc);padding:2px 0;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:16px}
+.lede{font-size:17px;max-width:520px;color:var(--mute);margin:0 0 22px}
+.does{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.does li{padding-left:26px;position:relative}
+.does li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:3px;background:var(--acc)}
+.biz{font-size:13px;color:var(--mute)}
+</style>
+<header class="hero">
+ <div class="wrap grid">
+  <div>
+   <span class="tag">Portfolio demo · AI front desk</span>
+   <h1>A front desk that answers at 2 a.m. and books the client</h1>
+   <p class="lede">Ask this med spa's assistant about prices, policies or aftercare. It answers only from the spa's own information, hands medical questions to a licensed provider, and drops every booking request into the CRM.</p>
+   <ul class="does">
+    <li>Answers from the business's menu, policies and FAQs, not from the open internet</li>
+    <li>Collects name, contact and service, then logs a scored lead</li>
+    <li>Never gives medical advice; flags those questions for staff</li>
+   </ul>
+   <p class="biz">Glow Theory Med Spa &amp; Lash Academy is a fictional business made for this demo. Prices and policies are sample content.</p>
+  </div>
+
+  <style>
+  .phone{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 60px -30px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column;height:min(640px,78vh);min-height:480px}
+  .ph-top{background:var(--deep);color:#f2eff1;padding:14px 18px;display:flex;align-items:center;gap:12px}
+  .av{width:38px;height:38px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-family:Marcellus,serif;font-size:18px;color:#fff;flex:none}
+  .ph-top b{display:block;font-size:15px}.ph-top small{font-size:13px;opacity:.75}
+  #log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+  .m{max-width:84%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+  .m.bot{background:var(--bg);align-self:flex-start;border-bottom-left-radius:6px}
+  .m.me{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+  .m.sys{align-self:center;background:none;color:var(--mute);font-size:13px;text-align:center}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px}
+  .chips button{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:8px 12px;font-size:13px;min-height:36px}
+  form.in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+  form.in input{flex:1;font:inherit;font-size:16px;padding:12px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  form.in button{background:var(--deep);color:#f2eff1;border:0;border-radius:99px;padding:0 18px;min-height:44px;font-weight:700}
+  .mode{font-size:13px;color:var(--mute);padding:6px 18px 0}
+  </style>
+  <section class="phone" aria-label="Chat with the front desk">
+   <div class="ph-top"><div class="av">G</div><div><b>Glow Theory front desk</b><small id="status">Online now</small></div></div>
+   <div id="log" aria-live="polite"></div>
+   <div class="mode" id="mode">Connecting the assistant…</div>
+   <div class="chips" id="chips"></div>
+   <form class="in" id="f"><label for="q" class="sr" style="position:absolute;left:-9999px">Message</label><input id="q" autocomplete="off" placeholder="Ask about lashes, peels, Botox, policies…"><button>Send</button></form>
+  </section>
+ </div>
+</header>
+
+<style>
+.band{background:var(--deep);color:#f2eff1;padding:48px 0}
+.band h2{font-size:clamp(28px,3.5vw,40px);margin-bottom:8px}
+.band p.sub{color:#b3acb6;margin:0 0 24px;max-width:640px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.crm{background:#1b1a1f;border:1px solid #34313a;border-radius:18px;padding:18px;min-height:220px}
+.crm h3{font-size:22px;margin-bottom:12px}
+.lead{border-top:1px solid #34313a;padding:12px 0;display:grid;gap:4px}
+.lead:first-of-type{border-top:0}
+.lead .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:#34313a}
+.pill.hot{background:#c9184a;color:#fff}
+.empty{color:#b3acb6;font-size:15px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;padding-left:44px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps b{display:block}
+.steps span{color:#b3acb6;font-size:15px}
+</style>
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>What lands in the CRM</h2>
+   <p class="sub">Each booking request becomes a lead with contact details, the service, a temperature score and a one-line summary. In a real build this posts to Salesforce, HubSpot, GoHighLevel or a Google Sheet and texts the owner.</p>
+   <div class="crm"><h3>New leads</h3><div id="leads"><p class="empty">No leads yet. Try “I want to book volume lashes Saturday, I'm Dana, 917-555-0142.”</p></div></div>
+  </div>
+  <div>
+   <h2>How it's built</h2>
+   <p class="sub">The same pattern works for any service business with a menu, policies and repeat questions.</p>
+   <ol class="steps">
+    <li><b>Knowledge base</b><span>The spa's menu, prices, policies, aftercare and academy details, written once and kept current.</span></li>
+    <li><b>Grounded answers</b><span>The model answers only from that content and says so when it doesn't know.</span></li>
+    <li><b>Guardrails</b><span>Medical and safety questions go to a licensed provider; no diagnoses, no dosing.</span></li>
+    <li><b>Lead capture tool</b><span>When a visitor wants to book, the assistant collects details and calls a capture function.</span></li>
+    <li><b>CRM and alerts</b><span>The lead is scored, logged and sent to the owner by text or email, with the chat transcript attached.</span></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<style>
+.kb{padding:44px 0 56px}
+.kb h2{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
+.kb p.sub{color:var(--mute);margin:0 0 20px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:8px 0 0;white-space:pre-wrap;font-size:15px}
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:15px;color:var(--mute)}
+.foot b{color:var(--ink)}
+</style>
+<section class="kb">
+ <div class="wrap">
+  <h2>The knowledge base behind the answers</h2>
+  <p class="sub">Everything the assistant knows. Sample content for a fictional business.</p>
+  <div id="kb"></div>
+ </div>
+</section>
+<footer class="foot"><div class="wrap"><b>Built by Nicky P.</b> · AI automation and product engineer. I build AI front desks, lead capture and CRM automations for service businesses.</div></footer>
+
+<script>
+{
+const KB=[
+ {t:"Hours and location",b:"Glow Theory Med Spa & Lash Academy is in Brooklyn, NY. Open Tuesday to Saturday 10am-7pm and Sunday 11am-5pm. Closed Mondays. Gift cards are available in any amount."},
+ {t:"Lash services and prices",b:"Classic lash extensions $150 (about 2 hours). Hybrid set $185. Volume set $220. Lash fills within 3 weeks of your last visit: classic $75, hybrid $90, volume $110. After 3 weeks a full set is required. Lash lift and tint $95. Brow lamination $85. Free allergy patch test available 48 hours before a first lash appointment."},
+ {t:"Skin services and prices",b:"HydraFacial $199 (60 minutes). Chemical peels from $150, depending on depth. A skin consultation is free and recommended before a first peel."},
+ {t:"Injectables",b:"Botox from $14 per unit. Lip filler from $650 per syringe. All injectables are performed by our licensed nurse practitioner after a free consultation. We do not provide injectables to anyone under 18, or to clients who are pregnant or nursing. Any medical question goes to the nurse practitioner during the consultation."},
+ {t:"Booking, deposits and cancellations",b:"A $50 deposit is required to book and is applied to your service. Cancel or reschedule at least 48 hours ahead or the deposit is forfeited. Arriving more than 15 minutes late may mean rescheduling. Lash services for ages 16-17 need a parent or guardian present."},
+ {t:"Lash prep and aftercare",b:"Before: come with clean lashes, no mascara or eye makeup. After: keep lashes dry for 24 hours, avoid oil-based products, brush gently every day, avoid sleeping face-down, and book fills every 2-3 weeks. If you notice redness, swelling or itching, contact us and see a doctor if it does not settle."},
+ {t:"Lash Academy",b:"Two-day classic lash certification course: $1,200, including a starter kit. Small classes of up to 6 students. Next class: January 17-18, 2027. Payment plans are available."}
+];
+const $=s=>document.querySelector(s);
+const kbEl=$('#kb');
+KB.forEach(k=>{const d=document.createElement('details');const s=document.createElement('summary');s.textContent=k.t;const p=document.createElement('p');p.textContent=k.b;d.append(s,p);kbEl.append(d)});
+
+const log=$('#log'),chips=$('#chips'),mode=$('#mode'),leadsEl=$('#leads'),status=$('#status');
+const hist=[];let ai=null,busy=false,leads=[];
+function add(role,text){const d=document.createElement('div');d.className='m '+role;d.textContent=text;log.append(d);log.scrollTop=log.scrollHeight;return d}
+add('bot',"Hi! I'm the Glow Theory front desk. Ask me about lashes, facials, Botox, our policies or the lash academy, and I can request a booking for you.");
+
+const SUG=["How much is a volume set?","Can I get Botox while pregnant?","What's your cancellation policy?","I want to book a lash lift Saturday"];
+SUG.forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>send(s);chips.append(b)});
+
+function renderLeads(){
+ leadsEl.textContent='';
+ if(!leads.length){const p=document.createElement('p');p.className='empty';p.textContent="No leads yet. Try “I want to book volume lashes Saturday, I'm Dana, 917-555-0142.”";leadsEl.append(p);return}
+ leads.slice().reverse().forEach(l=>{
+  const w=document.createElement('div');w.className='lead';
+  const r=document.createElement('div');r.className='row';
+  const n=document.createElement('b');n.textContent=l.name||'Name not given';
+  const t=document.createElement('span');t.className='pill'+(l.temperature==='hot'?' hot':'');t.textContent=(l.temperature||'warm')+' lead';
+  r.append(n,t);
+  const c=document.createElement('div');c.textContent=[l.contact,l.service].filter(Boolean).join(' · ');
+  const s=document.createElement('div');s.style.cssText='color:#b3acb6;font-size:14px';s.textContent=l.summary||'';
+  const tm=document.createElement('div');tm.style.cssText='color:#b3acb6;font-size:13px';tm.textContent='Logged '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  w.append(r,c,s,tm);leadsEl.append(w)
+ })
+}
+function capture(x){leads.push(x);renderLeads();add('sys','Lead logged to the CRM panel below');return {ok:true}}
+
+const RULES=`You are the front desk assistant for Glow Theory Med Spa & Lash Academy (a fictional demo business). Reply in 1-3 short, warm sentences.
+Rules:
+- Answer ONLY from the KNOWLEDGE below. If the answer is not there, say you'll have the team follow up and offer to take their details.
+- Never give medical advice, diagnoses or dosing. For medical or safety questions, share any policy that applies, then say the licensed nurse practitioner will answer during a free consultation.
+- When the visitor wants to book or be contacted, collect first name, phone or email, and the service. Once you have at least a name or contact plus the service, call the capture_lead tool once, then confirm a team member will reach out to confirm the time and take the $50 deposit. Do not invent appointment availability.
+- Plain text only, no markdown.
+KNOWLEDGE:
+${KB.map(k=>k.t+': '+k.b).join('\n')}`;
+
+const tool={name:'capture_lead',description:'Log a booking or contact request as a CRM lead.',inputSchema:{type:'object',properties:{name:{type:'string'},contact:{type:'string',description:'Phone or email'},service:{type:'string'},temperature:{type:'string',enum:['hot','warm','cold'],description:'hot = ready to book with a day in mind'},summary:{type:'string',description:'One line for the owner'}},required:['service','summary']},execute:x=>capture(x)};
+
+function offline(q){
+ const w=q.toLowerCase().match(/[a-z]+/g)||[];
+ let best=null,score=0;
+ KB.forEach(k=>{const txt=(k.t+' '+k.b).toLowerCase();let s=0;w.forEach(x=>{if(x.length>3&&txt.includes(x))s++});if(/botox|filler|inject|pregnan|nurs/.test(q.toLowerCase())&&k.t==='Injectables')s+=3;if(/cancel|deposit|late/.test(q.toLowerCase())&&k.t.startsWith('Booking'))s+=3;if(s>score){score=s;best=k}});
+ const phone=q.match(/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/),mail=q.match(/\S+@\S+\.\S+/);
+ const name=(q.match(/(?:i'm|i am|my name is|this is)\s+([A-Z][a-z]+)/i)||[])[1];
+ if(/book|appointment|schedule|reserve/i.test(q)){
+  const SV=[['volume','Volume lash set'],['hybrid','Hybrid lash set'],['classic','Classic lash set'],['fill','Lash fill'],['lift','Lash lift and tint'],['brow','Brow lamination'],['hydra','HydraFacial'],['peel','Chemical peel'],['botox','Botox consultation'],['filler','Lip filler consultation'],['course','Lash Academy'],['academy','Lash Academy'],['class','Lash Academy']];
+  const svc=(SV.find(([k])=>q.toLowerCase().includes(k))||[,best?best.t:'Not specified'])[1];
+  if(phone||mail){capture({name,contact:(phone||mail)[0],service:svc,temperature:/today|tomorrow|saturday|sunday|friday|week/i.test(q)?'hot':'warm',summary:q.slice(0,120)});return "Thank you! I've passed your request to the team. They'll text you to confirm a time and take the $50 deposit."}
+  return "I'd love to help you book. What's your first name, the best phone or email, and which service would you like?"
+ }
+ if(!best||score===0)return "I'm not sure about that one. I can have the team follow up if you share your name and phone or email.";
+ const ss=best.b.split(/(?<=\.)\s+/).map((t,i)=>{const l=t.toLowerCase();let sc=0;w.forEach(x=>{if(x.length>3&&l.includes(x))sc++});return {t,i,sc}});
+ const top=ss.slice().sort((a,b)=>b.sc-a.sc||a.i-b.i).slice(0,2).sort((a,b)=>a.i-b.i);
+ return top.map(s=>s.t).join(' ');
+}
+
+async function send(text){
+ text=(text||'').trim();if(!text||busy)return;
+ busy=true;add('me',text);hist.push({role:'user',content:text});
+ const out=add('bot','…');status.textContent='Typing…';
+ try{
+  if(ai){
+   const convo=hist.map(h=>(h.role==='user'?'Visitor: ':'Front desk: ')+h.content).join('\n');
+   const r=await ai(RULES+'\n\nCONVERSATION SO FAR:\n'+convo+'\n\nWrite the front desk\'s next reply.',{tools:[tool],cache:false,modelTier:'quick',onText:({text})=>{out.textContent=text||'…';log.scrollTop=log.scrollHeight}});
+   out.textContent=r.text||"Sorry, could you say that another way?";
+  }else{await new Promise(r=>setTimeout(r,450));out.textContent=offline(text)}
+ }catch(e){
+  if(e&&e.code==='not_granted'){ai=null;mode.textContent='Simple mode: keyword answers from the knowledge base.';out.textContent=offline(text)}
+  else if(e&&e.code==='rate_limited'){out.textContent="I'm getting a lot of questions right now. Please try again in a moment."}
+  else{out.textContent=offline(text)}
+ }
+ hist.push({role:'assistant',content:out.textContent});
+ status.textContent='Online now';busy=false;
+}
+$('#f').addEventListener('submit',e=>{e.preventDefault();const q=$('#q');send(q.value);q.value=''});
+renderLeads();
+mode.textContent='Simple mode: keyword answers from the knowledge base.';
+(async()=>{try{const c=window.claude&&await window.claude.use('sample');if(c){ai=c;mode.textContent='Live AI mode: answers generated from the knowledge base.'}}catch(e){}})();
+}
+</script>
+</body>
+</html>
